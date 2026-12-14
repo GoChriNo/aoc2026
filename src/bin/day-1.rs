@@ -3,15 +3,12 @@ use aoc::read_input_for_day;
 fn main() {
     let contents = read_input_for_day(1, false, false);
 
-
-    let mut id_count: [i32; 1000] = [0;1000];
-
+    let mut id_count: [i32; 1000] = [0; 1000];
 
     for line in contents.lines() {
         let current_id: usize = line.parse().unwrap();
         id_count[current_id] += 1;
     }
-
 
     let mut top_3_ids: [i32; 3] = [-1, -1, -1];
     let mut top_3_id_counts: [i32; 3] = [0, 0, 0];
@@ -49,7 +46,6 @@ fn main() {
         //new
         top_3_ids[0] = id;
         top_3_id_counts[0] = current_count;
-        
     }
 
     //loop for second star (least counts)
@@ -85,9 +81,7 @@ fn main() {
         //new
         least_3_ids[0] = id;
         least_3_id_counts[0] = current_count;
-        
     }
-
 
     println!("result easy: {}", top_3_ids[0] * top_3_ids[1] * top_3_ids[2]);
     println!("result hard: {}", least_3_ids[0] * least_3_ids[1] * least_3_ids[2]);

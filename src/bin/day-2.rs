@@ -1,7 +1,6 @@
 use aoc::read_input_for_day;
 use std::cmp::Ordering;
 
-
 #[derive(PartialEq, Eq, Clone, Copy)]
 enum Color {
     Red,
@@ -34,8 +33,19 @@ impl PartialOrd for Color {
 
 impl Ord for Color {
     fn cmp(&self, other: &Self) -> Ordering {
-        let order = [Color::Red, Color::Violet, Color::Blue, Color::Green, Color::Yellow, Color::Orange];
-        order.iter().position(|x| x == self).unwrap().cmp(&order.iter().position(|x| x == other).unwrap())
+        let order = [
+            Color::Red,
+            Color::Violet,
+            Color::Blue,
+            Color::Green,
+            Color::Yellow,
+            Color::Orange,
+        ];
+        order
+            .iter()
+            .position(|x| x == self)
+            .unwrap()
+            .cmp(&order.iter().position(|x| x == other).unwrap())
     }
 }
 
@@ -45,13 +55,19 @@ struct Robot {
     color_order: [Color; 6],
 }
 
-
 impl Robot {
     fn new() -> Self {
-        Self {current_color: Color::Red, distance_traveled: 0, color_order: 
-            [
-                Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet
-            ]
+        Self {
+            current_color: Color::Red,
+            distance_traveled: 0,
+            color_order: [
+                Color::Red,
+                Color::Orange,
+                Color::Yellow,
+                Color::Green,
+                Color::Blue,
+                Color::Violet,
+            ],
         }
     }
 
@@ -70,8 +86,6 @@ impl Robot {
         self.current_color = color;
     }
 }
-
-
 
 fn solve_easy(colors: &String) {
     let mut r = Robot::new();
@@ -102,6 +116,4 @@ fn main() {
     solve_easy(&contents);
 
     solve_hard(&contents);
-
-
 }

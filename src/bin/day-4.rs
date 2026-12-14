@@ -1,8 +1,5 @@
 use aoc;
 
-
-
-
 fn check_for_repeated(slice_len: usize, barcode: &str) -> bool {
     let barcode_len = barcode.len();
     let reps = (barcode_len as f32 / slice_len as f32).ceil() as usize;
@@ -16,12 +13,11 @@ fn check_for_repeated(slice_len: usize, barcode: &str) -> bool {
         let mut expanded_barcode = barcode.to_string();
         expanded_barcode.push_str(&"?".repeat(expansion));
 
-        let barcode_slice = &expanded_barcode[rep*slice_len..(rep+1)*slice_len];
+        let barcode_slice = &expanded_barcode[rep * slice_len..(rep + 1) * slice_len];
 
         matches = true;
 
         for (i, char) in barcode_slice.chars().enumerate() {
-
             if char == '?' {
                 continue;
             }
@@ -39,14 +35,12 @@ fn check_for_repeated(slice_len: usize, barcode: &str) -> bool {
         if matches == false {
             break;
         }
-
     }
 
     return matches;
 }
 
 fn solve_barcode(line: &str) -> i32 {
-
     let n = line.len();
 
     for i in 1..n {
@@ -72,5 +66,4 @@ fn main() {
     let contents_hard = contents.replace('\n', "");
 
     println!("Number instructions needed: {}", solve_barcode(&contents_hard))
-
 }

@@ -1,20 +1,13 @@
 use aoc;
 
-
-
-
-
-
 fn main() {
     let contents = aoc::read_input_for_day(3, false, false);
-    
 
     let mut square_count: u32 = 0;
     let grid: aoc::Grid<char> = aoc::Grid::new_from_input(&contents);
 
     for (_c1, y1, x1) in grid.iter_on('#') {
         for (_c2, y2, x2) in grid.iter_on('#') {
-
             if x2 <= x1 || y2 <= y1 {
                 continue;
             }
@@ -36,7 +29,6 @@ fn main() {
 
     for (_c1, y1, x1) in grid.iter_on('#') {
         for (_c2, y2, x2) in grid.iter_on('#') {
-
             if y2 < y1 {
                 continue;
             }
@@ -44,7 +36,7 @@ fn main() {
             if y2 == y1 && x2 <= x1 {
                 continue;
             }
-            
+
             let (x_dist, y_dist) = (x2 - x1, y2 - y1);
 
             let x_dist_90 = -y_dist;
@@ -67,10 +59,8 @@ fn main() {
             if grid.get(y3, x3) == Some(&'#') && grid.get(y4, x4) == Some(&'#') {
                 square_count += 1;
             }
-
         }
     }
 
     println!("Count: {}", square_count / 4);
-
 }
