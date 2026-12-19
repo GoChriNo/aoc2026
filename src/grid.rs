@@ -1,3 +1,6 @@
+use core::panic;
+use std::fmt;
+
 pub struct Grid<T> {
     grid: Vec<Vec<T>>,
     pub size: (i32, i32),
@@ -47,13 +50,32 @@ impl<T: Copy> Grid<T> {
     }
 
     pub fn get(&self, y: i32, x: i32) -> Option<&T> {
-        if x < 0 || x >= self.size.0 as i32 {
+        if x < 0 || x >= self.size.0 {
             return None;
         }
-        if y < 0 || y >= self.size.1 as i32 {
+        if y < 0 || y >= self.size.1 {
             return None;
         }
         Some(&self.grid[y as usize][x as usize])
+    }
+
+    pub fn set(&mut self, element: T, y: i32, x: i32) {
+        if x < 0 || x >= self.size.0 {
+            panic!();
+        }
+        if y < 0 || y >= self.size.1 {
+            panic!();
+        }
+
+        self.grid[y as usize][x as usize] = element;
+    }
+
+    pub fn get_u(&self, y: usize, x: usize) -> Option<&T> {
+        self.get(y as i32, x as i32)
+    }
+
+    pub fn set_u(&mut self, element: T, y: usize, x: usize) {
+        self.set(element, y as i32, x as i32);
     }
 
     pub fn new_from_size(y: i32, x: i32, default_element: T) -> Self {
@@ -102,5 +124,17 @@ impl<'a, T: PartialEq> Iterator for GridIterator<'a, T> {
         }
 
         return Some((current_value, current_pos.0, current_pos.1));
+    }
+}
+
+impl<T: fmt::Display> fmt::Display for Grid<T> {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        for row in 0..self.size.0 {
+            for col in 0..self.size.1 {
+                write!(f, "{} ", self.grid[row as usize][col as usize])?;
+            }
+            writeln!(f)?;
+        }
+        Ok(())
     }
 }

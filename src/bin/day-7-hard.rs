@@ -51,7 +51,6 @@ fn solve_hard(contents: &str, target: &str) {
     println!("result: {}: {}", target, solver.get_result_for(target));
 }
 
-
 //this solution works for hard and easy
 fn main() {
     let contents = aoc::read_input_for_day(7, false, false);
