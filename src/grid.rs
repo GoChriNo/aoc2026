@@ -50,20 +50,32 @@ impl<T: Copy> Grid<T> {
     }
 
     pub fn get(&self, y: i32, x: i32) -> Option<&T> {
-        if x < 0 || x >= self.size.0 {
+        if x < 0 || x >= self.size.1 {
             return None;
         }
-        if y < 0 || y >= self.size.1 {
+        if y < 0 || y >= self.size.0 {
+            print!("wha2?");
             return None;
         }
         Some(&self.grid[y as usize][x as usize])
     }
 
+    pub fn get_mut(&mut self, y: i32, x: i32) -> Option<&mut T> {
+        if x < 0 || x >= self.size.1 {
+            return None;
+        }
+        if y < 0 || y >= self.size.0 {
+            print!("wha2?");
+            return None;
+        }
+        Some(&mut self.grid[y as usize][x as usize])
+    }
+
     pub fn set(&mut self, element: T, y: i32, x: i32) {
-        if x < 0 || x >= self.size.0 {
+        if x < 0 || x >= self.size.1 {
             panic!();
         }
-        if y < 0 || y >= self.size.1 {
+        if y < 0 || y >= self.size.0 {
             panic!();
         }
 

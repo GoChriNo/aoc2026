@@ -167,7 +167,6 @@ fn solve_hard(contents: &str) {
     let mut grid = aoc::Grid::new_from_input(contents);
     let (rows, cols) = (grid.size.0 as usize, grid.size.1 as usize);
 
-    let mut nodes = aoc::Grid::new_from_size(grid.size.0, grid.size.1, false);
     let mut edges: Edges<EdgeStatus> = Edges::new_from_size(grid.size.0 as usize, grid.size.1 as usize);
     let mut sets: HashMap<(usize, usize), usize> = HashMap::new();
     let mut set_id = 0;
@@ -222,8 +221,6 @@ fn solve_hard(contents: &str) {
                 *edge_slice[matching[1]] = EdgeStatus::Yes;
                 *edge_slice[matching[2]] = EdgeStatus::No;
                 *edge_slice[matching[3]] = EdgeStatus::No;
-
-                nodes.set_u(true, row, col);
             } else {
                 positions.insert((row, col));
             }
