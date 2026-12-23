@@ -2,15 +2,12 @@ use std::collections::{HashMap, VecDeque};
 
 use aoc::{self, Grid, read_input_for_day};
 
-
-
 fn solve_lab(lines: &str) -> i16 {
     let grid = Grid::new_from_input(lines);
 
     let mut edges: Grid<[(i16, i16); 4]> = Grid::new_from_size(grid.size.0, grid.size.1, [(0, 0); 4]);
     let mut robots: Vec<(i16, i16)> = Vec::new();
     let mut shelter: Vec<(i16, i16)> = Vec::new();
-
 
     let valid_chars = ['.', '@', 'S'];
     let mut num = 0;
@@ -20,16 +17,16 @@ fn solve_lab(lines: &str) -> i16 {
         if valid_chars.contains(c) {
             num += 1;
             for (i, (dr, dc)) in [(-1, 0), (0, 1), (1, 0), (0, -1)].iter().enumerate() {
-                let other = grid.get((row+dr) as i32, (col+dc) as i32);
+                let other = grid.get((row + dr) as i32, (col + dc) as i32);
                 if !other.is_none() && ['.', '@', 'S'].contains(other.unwrap()) {
-                    edges.get_mut(row as i32, col as i32).unwrap()[i] = (row+dr, col+dc);
+                    edges.get_mut(row as i32, col as i32).unwrap()[i] = (row + dr, col + dc);
                 }
             }
         }
         match *c {
             '@' => robots.push((row, col)),
             'S' => shelter.push((row, col)),
-            _ => {},
+            _ => {}
         };
     }
 
@@ -53,9 +50,6 @@ fn solve_lab(lines: &str) -> i16 {
 
     // }
 
-
-
-
     let mut q: VecDeque<Vec<(i16, i16)>> = VecDeque::new();
     q.push_back(robots.clone());
 
@@ -69,7 +63,14 @@ fn solve_lab(lines: &str) -> i16 {
         if seen.len() % 10000 == 0 {
             let a = total * seen.len() as i128 / expected_num;
             let b = total - a;
-            print!("\r[{}{}] {:3}% - {}/{}", "#".repeat(a as usize), "-".repeat(b as usize), 100 * seen.len() as i128 / expected_num, seen.len(), expected_num);
+            print!(
+                "\r[{}{}] {:3}% - {}/{}",
+                "#".repeat(a as usize),
+                "-".repeat(b as usize),
+                100 * seen.len() as i128 / expected_num,
+                seen.len(),
+                expected_num
+            );
         }
 
         let rs = q.pop_front().unwrap();
@@ -78,7 +79,7 @@ fn solve_lab(lines: &str) -> i16 {
             let mut new_positions: Vec<(i16, i16)> = Vec::new();
             for r in rs.iter() {
                 let other = edges.get(r.0 as i32, r.1 as i32).unwrap()[d];
-                if other == (0,0) {
+                if other == (0, 0) {
                     new_positions.push(*r);
                 } else {
                     valid = true;
@@ -87,7 +88,9 @@ fn solve_lab(lines: &str) -> i16 {
             }
 
             if valid {
-                if seen.contains_key(&new_positions) {continue;}
+                if seen.contains_key(&new_positions) {
+                    continue;
+                }
                 if shelter == new_positions {
                     return seen.get(&rs).unwrap() + 1;
                 }
@@ -95,19 +98,13 @@ fn solve_lab(lines: &str) -> i16 {
                 q.push_back(new_positions.clone());
                 seen.insert(new_positions, distance);
             }
-
         }
     }
 
-
     panic!();
-
 }
 
-
 fn solve_easy(contents: &str) {
-
-
     let labs = contents.split("\n\n");
     let mut instruction_product: i64 = 1;
     for lab in labs {
@@ -116,7 +113,6 @@ fn solve_easy(contents: &str) {
     }
     println!("Reult: {instruction_product}");
 }
-
 
 fn main() {
     let contents = read_input_for_day(10, false, false);
