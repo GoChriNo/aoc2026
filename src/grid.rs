@@ -1,6 +1,8 @@
 use core::panic;
 use std::fmt;
 
+use crate::Point2D;
+
 pub struct Grid<T> {
     grid: Vec<Vec<T>>,
     pub size: (i32, i32),
@@ -54,10 +56,13 @@ impl<T: Copy> Grid<T> {
             return None;
         }
         if y < 0 || y >= self.size.0 {
-            print!("wha2?");
             return None;
         }
         Some(&self.grid[y as usize][x as usize])
+    }
+
+    pub fn get_p32(&self, p: Point2D<i32>) -> Option<&T> {
+        self.get(p.y, p.x)
     }
 
     pub fn get_mut(&mut self, y: i32, x: i32) -> Option<&mut T> {
@@ -65,7 +70,6 @@ impl<T: Copy> Grid<T> {
             return None;
         }
         if y < 0 || y >= self.size.0 {
-            print!("wha2?");
             return None;
         }
         Some(&mut self.grid[y as usize][x as usize])
@@ -80,6 +84,10 @@ impl<T: Copy> Grid<T> {
         }
 
         self.grid[y as usize][x as usize] = element;
+    }
+
+    pub fn set_p32(&mut self, element: T, p: Point2D<i32>) {
+        self.set(element, p.y, p.x);
     }
 
     pub fn get_u(&self, y: usize, x: usize) -> Option<&T> {

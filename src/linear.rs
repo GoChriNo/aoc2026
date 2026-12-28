@@ -4,7 +4,7 @@ use std::{
     ops::{Add, Div, Index, IndexMut, Mul, Sub, SubAssign},
 };
 
-struct Matrix<T> {
+pub struct Matrix<T> {
     data: Vec<T>,
     rows: usize,
     cols: usize,

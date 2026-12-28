@@ -9,6 +9,9 @@ pub use point::Point2D;
 
 pub mod linear;
 
+pub mod graph;
+pub use graph::SimpleGraph;
+
 use std::fs;
 
 pub fn read_input_for_day(day: i8, hard: bool, example: bool) -> String {

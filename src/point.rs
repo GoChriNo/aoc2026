@@ -5,8 +5,8 @@ use std::{
 
 #[derive(Clone, Copy, Default)]
 pub struct Point2D<T> {
-    x: T,
-    y: T,
+    pub x: T,
+    pub y: T,
 }
 
 impl<T: Default> Point2D<T> {
